@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++ build and run",
+            "command": "g++",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "-std=c++17",
+                "-O2",
+                "&&",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compile and run C++ program"
+        },
+        {
+            "type": "shell",
+            "label": "Compile Only",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-o",
+                "main.exe",
+                "main.cpp"
+            ],
+            "group": "build",
+            "detail": "Compile main.cpp to main.exe"
+        },
+        {
+            "type": "shell",
+            "label": "Run Program",
+            "command": ".\\main.exe",
+            "group": "test",
+            "detail": "Run the compiled program"
+        }
+    ]
+}
